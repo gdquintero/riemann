@@ -4,3 +4,4 @@ riemann_traj
 *.o
 riemann_dn
 riemann_gram_exact
+riemann_vasyunin

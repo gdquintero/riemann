@@ -1,4 +1,4 @@
-"""Figura 3 del paper: d_n(1/2)^2 (riemann_dn, dn_f90.txt) y s_n(1/2) exacto
+"""Figura 3 del paper: d_n(1/2)^2 (riemann_vasyunin, dn_vasyunin.txt) y s_n(1/2) exacto
 (riemann_traj, traj_sn05/output_050.txt) para 2 <= n <= 5120, en escala log-log.
 Escribe ../latex/fig_dn.pdf e imprime los valores de la Tabla 2.
 """
@@ -9,7 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 here = os.path.dirname(os.path.abspath(__file__))
-D = np.loadtxt(os.path.join(here, "dn_f90.txt"))
+D = np.loadtxt(os.path.join(here, "dn_vasyunin.txt"))
 S = np.loadtxt(os.path.join(here, "traj_sn05", "output_050.txt"))
 n_d, d2 = D[:, 0], D[:, 1]
 n_s, sn = S[:, 0], S[:, 2]

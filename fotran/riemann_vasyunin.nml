@@ -1,0 +1,9 @@
+! Optimal error d_n(1/2)^2 of Subsection 4.3 for 2 <= n <= nmax, from Vasyunin's closed
+! formulas.  Usage: ./riemann_vasyunin riemann_vasyunin.nml  ->  dn_vasyunin.txt
+&params
+  nmax     = 5120,
+  nthreads = 20,
+  n_check  = 640, 1280, 2560, 5120, 4*0,   ! optimal coefficients inserted in the series
+  M        = 1000000000,                   ! terms of the series in that check
+  out_file = 'dn_vasyunin.txt'
+/

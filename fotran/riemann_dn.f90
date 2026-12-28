@@ -1,4 +1,9 @@
-! Optimal error (Subsection 4.3 of the paper, alpha = 1/2) in Fortran:
+! Gram data by quadrature on the line Re(s) = alpha (independent check of s_n(alpha)).
+!
+! The d_n(1/2)^2 of the paper come from riemann_vasyunin, NOT from this program: beyond
+! t ~ 900 the grid does not resolve the oscillation of k^{-it}, the minimisation exploits
+! these quadrature errors, and d_n^2 comes out too small (0.17% for n = 2560, 0.39% for
+! n = 5120).  For the fixed coefficients mu(k) of s_n the effect is below 3.4e-4.
 !
 !     d_n(alpha)^2 = min_c || E - sum_{k=2}^n c_k G_k ||^2_alpha = ||E||^2 - b^T A^{-1} b,
 !

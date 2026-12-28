@@ -1,5 +1,5 @@
-! Optimal error d_n(1/2)^2 of Subsection 4.3 for 2 <= n <= nmax (and s_n(1/2) from the
-! same Gram matrix, as a check).  Usage: ./riemann_dn riemann_dn.nml  ->  dn_f90.txt
+! Gram data by quadrature on the critical line: independent check of s_n(1/2).  The d_n of the
+! paper come from riemann_vasyunin.  Usage: ./riemann_dn riemann_dn.nml  ->  dn_f90.txt
 &params
   nmax     = 5120,
   T_fine   = 80.0,                   ! uniform step h_fine on [0, T_fine)

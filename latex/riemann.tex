@@ -742,63 +742,81 @@ with a truncation error decreasing like $M^{-1.8}$, so that the relative error o
 values reported below, computed with $M = 3 \cdot 10^8$, is about $5 \cdot 10^{-5}$ at
 most; the entries of Table~\ref{tab:envelope} change by at most $1.1 \cdot 10^{-5}$ when
 $M = 10^9$ is used instead.
-As an independent check, the values of $s_n(1/2)$ given by~\eqref{eq:exact} agree
-with those obtained from the Gram data described below, which are computed from the
-boundary integral and the zeta function, to within $3.4 \cdot 10^{-4}$ (relative) for
-$2 \leq n \leq 5120$, the median difference being $6 \cdot 10^{-5}$. The same check on
-the line $\mathrm{Re}(s) = 3/4$, with the Gram data computed there in the same way,
-gives agreement with~\eqref{eq:exact} to within $10^{-4}$ for $2 \leq n \leq 5120$, the
-median difference being $10^{-5}$.
+As an independent check, we also computed $s_n(\alpha)$ from the boundary integral and
+the zeta function, by expanding $\|S_n - E\|^2_\alpha$ in terms of the inner products of
+$E$ and the $G_k$. Because these functions are real on the real axis, they satisfy the
+reflection symmetry $G_k(\bar s) = \overline{G_k(s)}$ (and likewise for $E$), so each
+inner product reduces to a real half-line integral,
+\[
+\langle G_j, G_k \rangle_{\alpha}
+= \frac{1}{\pi} \int_0^\infty \mathrm{Re}\,\bigl[G_j(\alpha+it)\,\overline{G_k(\alpha+it)}\bigr]\,dt,
+\]
+and likewise for $\langle E, G_k \rangle_{\alpha}$. These integrals were evaluated with
+the trapezoidal rule on a fixed grid of $33\,600$ nodes, $8000$ of them equally spaced
+on $[0, 80)$ and $25\,600$ geometrically spaced on $[80, 3 \cdot 10^6]$, with
+$\zeta(\alpha + it)$ computed by the Euler--Maclaurin formula with $N \geq 2|s|/\pi$
+terms and twelve Bernoulli corrections, whose remainder is negligible in double
+precision. For $2 \leq n \leq 5120$ the values so obtained agree with~\eqref{eq:exact} to
+within $3.4 \cdot 10^{-4}$ (relative) for $\alpha = 1/2$, the median difference being
+$6 \cdot 10^{-5}$, and to within $10^{-4}$ for $\alpha = 3/4$, the median difference being
+$10^{-5}$.
 
 \paragraph{Optimal error.} The optimal error of Subsection~\ref{subsec:lower} is
 computed on the critical line as
 $d_n(1/2)^2 = \|E\|^2_{1/2} - b^{\top} A^{-1} b$, with Gram data
 $A = (\langle G_j, G_k \rangle_{1/2})_{j,k=2}^{n}$ and
-$b = (\langle E, G_k \rangle_{1/2})_{k=2}^{n}$. Because $E$ and the $G_k$ are
-real on the real axis, they satisfy the reflection symmetry
-$G_k(\bar s) = \overline{G_k(s)}$ (and likewise for $E$), so each such inner
-product reduces to a real half-line integral,
+$b = (\langle E, G_k \rangle_{1/2})_{k=2}^{n}$. The quadrature described above is not
+adequate for this purpose. Its grid does not resolve the oscillation of $k^{-it}$ for
+large $t$; this is harmless for the fixed coefficients $\mu(k)$, but a minimisation over
+all coefficients exploits the errors of the quadrature rule, and the resulting values of
+$d_n(1/2)^2$ are too small, by $0.17\%$ for $n = 2560$ and by $0.39\%$ for $n = 5120$. We
+therefore use exact Gram data. Since $E$ is the reproducing kernel of
+$H^2(\mathbb{C}_{1/2})$ at $s = 1$, we have $\|E\|^2_{1/2} = 1$ and
+$\langle E, G_k \rangle_{1/2} = G_k(1) = -(\log k)/k$. By the proof of
+Proposition~\ref{prop:exact}, $\langle G_j, G_k \rangle_{1/2} = \int_0^1 \rho_j \rho_k\,dx$,
+and since the $\rho_k$ vanish on $(1, \infty)$,
 \[
 \langle G_j, G_k \rangle_{1/2}
-= \frac{1}{\pi} \int_0^\infty \mathrm{Re}\,\bigl[G_j(\tfrac12+it)\,\overline{G_k(\tfrac12+it)}\bigr]\,dt,
+= I(j,k) - \frac{I(1,k)}{j} - \frac{I(1,j)}{k} + \frac{I(1,1)}{jk},
+\qquad
+I(h,k) = \int_0^\infty \Bigl\{\frac{1}{hx}\Bigr\} \Bigl\{\frac{1}{kx}\Bigr\}\,dx .
 \]
-and likewise for $\langle E, G_k \rangle_{1/2}$; hence $A$ and $b$ are real and the
-minimising coefficients may be taken real. These boundary integrals are evaluated with
-the trapezoidal rule on a fixed grid of $33\,600$ nodes, $8000$ of them equally spaced
-on $[0, 80)$ and $25\,600$ geometrically spaced on $[80, 3 \cdot 10^6]$, with
-$\zeta(\tfrac12 + it)$ computed by the Euler--Maclaurin formula with $N \geq 2|s|/\pi$
-terms and twelve Bernoulli corrections, whose remainder is negligible in double
-precision. On this grid $\|E\|^2_{1/2} = 1$ is reproduced to $1.1 \cdot 10^{-7}$, the
-values of $\langle E, G_k \rangle_{1/2}$ agree to within $10^{-4}$ (relative) with the
-exact value $G_k(1) = -(\log k)/k$, which holds because $E$ is the reproducing kernel of
-$H^2(\mathbb{C}_{1/2})$ at $s = 1$, and the values of $s_n(1/2)$ computed from the Gram
-data agree with~\eqref{eq:exact} as stated above; these checks control the accuracy
-of the inner products. The Gram matrix for $n = 5120$ is
-factorised as $A = U^{\top} U$ (Cholesky), and with $y = U^{-\top} b$ the leading blocks
-of the factorisation give
+The integrals $I(h,k)$ are given by Vasyunin's closed formulas~\cite{vasyunin}: one has
+$I(gh, gk) = I(h,k)/g$ for $g \geq 1$ and, if $\gcd(h,k) = 1$,
+\[
+I(h,k) = \frac{\log 2\pi - \gamma}{2} \Bigl(\frac{1}{h} + \frac{1}{k}\Bigr)
++ \frac{k-h}{2hk} \log\frac{h}{k} - \frac{\pi}{2hk} \bigl(V(h,k) + V(k,h)\bigr),
+\]
+where $V(h,k) = \sum_{m=1}^{k-1} \{mh/k\} \cot(\pi m/k)$ and $\gamma$ is Euler's constant.
+The Gram matrix for $n = 5120$ is factorised as $A = U^{\top} U$ (Cholesky), and with
+$y = U^{-\top} b$ the leading blocks of the factorisation give
 \[
 d_n(1/2)^2 = \|E\|^2_{1/2} - \sum_{i=1}^{n-1} y_i^2, \qquad 2 \leq n \leq 5120,
 \]
-for all $n$ at once. Since $A$ is ill-conditioned, the accuracy of the inner
-products does not by itself bound the error of $d_n(1/2)^2$. We therefore also
-computed $d_n(1/2)^2$ for $n \leq 1280$ from the exact Gram data that follow from the
-proof of Proposition~\ref{prop:exact},
+for all $n$ at once.
+
+These values were checked in three ways. First, the proof of
+Proposition~\ref{prop:exact} also gives
 \[
 \langle G_j, G_k \rangle_{1/2} = \frac{1}{jk} \sum_{m=1}^{\infty}
 \frac{(m \bmod j)(m \bmod k)}{m(m+1)},
-\qquad
-\langle E, G_k \rangle_{1/2} = -\frac{\log k}{k},
 \]
-where the series is summed exactly over one period $L = \mathrm{lcm}(j,k)$ by means of
+where the series can be summed exactly over one period $L = \mathrm{lcm}(j,k)$ by means of
 $\sum_{q \geq 0} \bigl((qL + r)(qL + r + 1)\bigr)^{-1} = \bigl(\psi((r+1)/L) - \psi(r/L)\bigr)/L$,
-$\psi$ being the digamma function; closed formulas for these inner products were
-obtained by Vasyunin~\cite{vasyunin}. The two computations of $d_n(1/2)^2$ agree to
-within $2 \cdot 10^{-4}$ (relative) for $n < 640$ and to within $5 \cdot 10^{-4}$ for
-$640 \leq n \leq 1280$, the difference growing slowly with $n$ as $A$ becomes more
-ill-conditioned; for larger $n$ the comparison with~\cite{BBLS} in
-Subsection~\ref{subsec:dn} provides a further check. The exact Gram data also give
-$s_n(1/2)$, which agrees with the implementation of~\eqref{eq:exact} described above to
-within $4 \cdot 10^{-8}$.
+$\psi$ being the digamma function; the values of $d_n(1/2)^2$ obtained in this way for
+$n \leq 1280$ agree with those of the closed formulas to within $4 \cdot 10^{-12}$
+(relative). Second, the values of $s_n(1/2)$ computed from the closed formulas agree with
+the implementation of~\eqref{eq:exact} described above to within $8.3 \cdot 10^{-7}$ for
+$2 \leq n \leq 5120$, the median difference being $4.3 \cdot 10^{-8}$. Third, for
+$n = 640$, $1280$, $2560$ and $5120$ we inserted the minimising coefficients $c_k$ in the
+analogue of~\eqref{eq:exact},
+\[
+\Bigl\| E - \sum_{k=2}^{n} c_k G_k \Bigr\|^2_{1/2}
+= \sum_{m=1}^{\infty} \frac{1}{m(m+1)} \Bigl(1 + \sum_{k=2}^{n} c_k\, \frac{m \bmod k}{k}\Bigr)^2,
+\]
+which does not involve the Gram matrix; summed directly up to $m = 10^9$, with the tail
+estimated by the mean value as above, it reproduces $d_n(1/2)^2$ to within $10^{-10}$
+(relative).
 
 \paragraph{Computing environment.}
 All the computations of this section were carried out with programs written in
@@ -807,9 +825,9 @@ i7-13700KF processor (16 cores, 8 performance and 8 efficiency cores, 24 hardwar
 threads, maximum clock frequency 5.4~GHz, 30~MB of L3 cache) and 32~GB of RAM, running
 Ubuntu~26.04~LTS (Linux kernel~7.0). The programs were compiled with GNU Fortran~15.2
 with the options \texttt{-O3 -march=native -fopenmp} and run with $20$ OpenMP threads;
-the matrix products and the Cholesky factorisation of the optimal-error computation use
-the BLAS and LAPACK libraries. The computation of $d_n(1/2)^2$ for $2 \leq n \leq 5120$
-took less than two minutes. The figures were produced with Python (Matplotlib) from the
+the matrix products of the quadrature check and the Cholesky factorisation of the
+optimal-error computation use the BLAS and LAPACK libraries. The computation of
+$d_n(1/2)^2$ for $2 \leq n \leq 5120$ took less than half a minute. The figures were produced with Python (Matplotlib) from the
 output of the Fortran programs. The code generating all figures and tables of this
 section is available from the authors upon request.
 
@@ -934,8 +952,8 @@ Theorem~\ref{thm:lower} ties to the zeros of $\zeta$. This is what motivates the
 present experiment: we replace $s_n(1/2)$ by the optimal error $d_n(1/2)^2$ of
 Subsection~\ref{subsec:lower}, the true distance from $E$ to
 $\mathrm{span}\{G_2, \dots, G_n\}$ on the critical line, which removes the
-coefficients from the picture by optimising over all of them. It is computed by
-the Gram matrix method of Subsection~\ref{subsec:method}.
+coefficients from the picture by optimising over all of them. It is computed from
+the exact Gram data of Subsection~\ref{subsec:method}.
 
 \begin{figure}[htb!]
 \centering
@@ -957,8 +975,8 @@ $40$   & $1.274\mathrm{e}{-2}$ & $1.442\mathrm{e}{-1}$ \\
 $160$  & $9.357\mathrm{e}{-3}$ & $6.847\mathrm{e}{-2}$ \\
 $640$  & $7.023\mathrm{e}{-3}$ & $3.659\mathrm{e}{-2}$ \\
 $1280$ & $6.366\mathrm{e}{-3}$ & $3.474\mathrm{e}{-2}$ \\
-$2560$ & $5.932\mathrm{e}{-3}$ & $4.314\mathrm{e}{-2}$ \\
-$5120$ & $5.283\mathrm{e}{-3}$ & $3.851\mathrm{e}{-2}$ \\
+$2560$ & $5.942\mathrm{e}{-3}$ & $4.314\mathrm{e}{-2}$ \\
+$5120$ & $5.304\mathrm{e}{-3}$ & $3.851\mathrm{e}{-2}$ \\
 \hline
 \end{tabular}
 \end{minipage}
@@ -970,8 +988,7 @@ $s_n(1/2)$ (red) on the critical line, \mbox{$2 \leq n \leq 5120$}, in log--log 
 \label{fig:dn}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.42\textwidth}
-\captionof{table}{The same two errors at selected $n$; for $n \leq 1280$ the values
-of $d_n(1/2)^2$ are those of the exact Gram data.}
+\captionof{table}{The two errors at selected~$n$.}
 \label{tab:dn}
 \end{minipage}
 \end{figure}
@@ -1006,14 +1023,13 @@ it is compatible with the values of $d_n(1/2)^2 \log n$ slightly below
 $2 + \gamma - \log 4\pi$ found above for finite $n$. In~\cite[\S8]{BBLS} the unconstrained distance was computed for
 $n \leq 10^4$ from Vasyunin's closed formulas for the inner
 products~\cite{vasyunin}, which led them to conjecture
-\cite[Conjecture~2]{BBLS} that $d_n^2 \sim (2 + \gamma - \log 4\pi)/\log n$. Our values,
-obtained by a different method (the exact Gram data of Subsection~\ref{subsec:method}
-for $n \leq 1280$ and quadrature on the critical line beyond), are consistent with
-these results, although the unconstrained distance of~\cite{BBLS} does not exceed
-ours: for $100 \leq n \leq 5120$, $d_n(1/2)^{-2}$ differs by at most
-$5.1\%$ from the least-squares fit $21.99 \log n$ of~\cite[\S8]{BBLS}. This agreement also provides
-an independent check of the computation described in
-Subsection~\ref{subsec:method}.
+\cite[Conjecture~2]{BBLS} that $d_n^2 \sim (2 + \gamma - \log 4\pi)/\log n$. Our values
+are consistent with these results. The unconstrained distance does not exceed ours;
+computed from the same closed formulas, its square is smaller than $d_n(1/2)^2$ by at most
+$0.13\%$ for $100 \leq n \leq 5120$, and the least-squares fit of a multiple of $\log n$
+to its inverse over this range gives $21.995 \log n$, in agreement with the fit
+$21.99 \log n$ of~\cite[\S8]{BBLS}. In the same range $d_n(1/2)^{-2}$ differs from
+$21.99 \log n$ by at most $5.1\%$.
 
 \section*{Acknowledgements}
 The authors thank the Vice-Rectorate for Research, Outreach and Social Projection and
